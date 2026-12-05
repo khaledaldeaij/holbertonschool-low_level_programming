@@ -7,3 +7,4 @@ dynamic memory allocation, and linked list operations in C.
 
 - lists.h: Structure definition and function prototypes.
 - 0-print_list.c: Prints all nodes and returns their count.
+- 1-list_len.c: Returns the number of nodes in a linked list.
