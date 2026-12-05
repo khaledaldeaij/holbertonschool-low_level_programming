@@ -1,0 +1,9 @@
+# C - Singly linked lists
+
+This project covers singly linked lists, node traversal,
+dynamic memory allocation, and linked list operations in C.
+
+## Files
+
+- lists.h: Structure definition and function prototypes.
+- 0-print_list.c: Prints all nodes and returns their count.
