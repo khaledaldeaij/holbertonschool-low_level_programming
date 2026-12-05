@@ -24,3 +24,12 @@ Khaled Alduaij
 The valgrind_analysis.md file documents memory leaks,
 invalid reads, invalid writes, pointer aliasing,
 use-after-free errors, and critical AI review.
+
+## Crash Report
+
+The crash_report.md file documents NULL pointer
+dereferencing, segmentation faults, undefined behavior,
+root cause analysis, and critical evaluation of AI
+explanations.
+
+The original C programs remain unchanged.
