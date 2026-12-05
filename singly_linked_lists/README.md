@@ -9,3 +9,4 @@ dynamic memory allocation, and linked list operations in C.
 - 0-print_list.c: Prints all nodes and returns their count.
 - 1-list_len.c: Returns the number of nodes in a linked list.
 - 2-add_node.c: Adds a new node at the beginning of the list.
+- 3-add_node_end.c: Adds a new node at the end of the list.
