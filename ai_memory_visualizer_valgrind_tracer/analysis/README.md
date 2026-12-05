@@ -18,3 +18,9 @@ This project analyzes C memory behavior, including:
 ## Author
 
 Khaled Alduaij
+
+## Valgrind Analysis
+
+The valgrind_analysis.md file documents memory leaks,
+invalid reads, invalid writes, pointer aliasing,
+use-after-free errors, and critical AI review.
