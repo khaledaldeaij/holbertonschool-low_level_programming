@@ -6,7 +6,7 @@
  * @d: Current divisor
  * Return: 1 if prime, otherwise 0
  */
-static int check_prime(int n, int d)
+int check_prime(int n, int d)
 {
 	if (d > n / d)
 		return (1);
