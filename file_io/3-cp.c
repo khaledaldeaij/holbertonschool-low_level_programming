@@ -15,6 +15,39 @@ void close_file(int fd)
 }
 
 /**
+ * copy_data - Copies bytes between open file descriptors
+ * @from: Source descriptor
+ * @to: Destination descriptor
+ * @source: Source filename
+ * @dest: Destination filename
+ */
+void copy_data(int from, int to, char *source, char *dest)
+{
+	char buffer[1024];
+	ssize_t count, written, offset;
+
+	while ((count = read(from, buffer, sizeof(buffer))) > 0)
+	{
+		offset = 0;
+		while (offset < count)
+		{
+			written = write(to, buffer + offset, count - offset);
+			if (written <= 0)
+			{
+				dprintf(STDERR_FILENO, "Error: Can't write to %s\n", dest);
+				exit(99);
+			}
+			offset += written;
+		}
+	}
+	if (count == -1)
+	{
+		dprintf(STDERR_FILENO, "Error: Can't read from file %s\n", source);
+		exit(98);
+	}
+}
+
+/**
  * main - Copies the contents of one file to another
  * @argc: Argument count
  * @argv: Argument vector
@@ -23,8 +56,6 @@ void close_file(int fd)
 int main(int argc, char **argv)
 {
 	int from, to;
-	char buffer[1024];
-	ssize_t count, written, offset;
 
 	if (argc != 3)
 	{
@@ -43,25 +74,7 @@ int main(int argc, char **argv)
 		dprintf(STDERR_FILENO, "Error: Can't write to %s\n", argv[2]);
 		exit(99);
 	}
-	while ((count = read(from, buffer, sizeof(buffer))) > 0)
-	{
-		offset = 0;
-		while (offset < count)
-		{
-			written = write(to, buffer + offset, count - offset);
-			if (written <= 0)
-			{
-				dprintf(STDERR_FILENO, "Error: Can't write to %s\n", argv[2]);
-				exit(99);
-			}
-			offset += written;
-		}
-	}
-	if (count == -1)
-	{
-		dprintf(STDERR_FILENO, "Error: Can't read from file %s\n", argv[1]);
-		exit(98);
-	}
+	copy_data(from, to, argv[1], argv[2]);
 	close_file(from);
 	close_file(to);
 	return (0);
