@@ -7,7 +7,7 @@
  * @high: Upper bound
  * Return: Square root or -1
  */
-static int find_root(int n, int low, int high)
+int find_root(int n, int low, int high)
 {
 	int mid;
 
